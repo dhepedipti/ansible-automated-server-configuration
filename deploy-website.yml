@@ -1,0 +1,18 @@
+---
+- name: Deploy Customized Website Using Ansible
+  hosts: webservers
+  become: yes
+
+  tasks:
+    - name: Copy HTML website to Apache directory
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Restart Apache service
+      service:
+        name: apache2
+        state: restarted

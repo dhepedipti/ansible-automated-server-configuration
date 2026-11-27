@@ -1,0 +1,6 @@
+*.pem
+id_rsa
+id_rsa.pub
+.aws/
+.env
+inventory
